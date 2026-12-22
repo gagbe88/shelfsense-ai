@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShelfSense AI — Cash rescue for small shops</title>
+<meta name="description" content="ShelfSense AI turns a shelf or invoice photo into extracted inventory, a cash-rescue plan, and WhatsApp-ready actions in five Nigerian languages. Built for the A1Asset AI Studio Hackathon.">
+<style>
+:root{--bg:#07111f;--panel:#0e1d33;--panel2:#12263f;--ink:#eef6ff;--muted:#9fb3c8;--gold:#f5c451;--green:#35d99a;--red:#ff6b6b;--amber:#ffb454;--line:#223a59}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1d3a5f,transparent),var(--bg);color:var(--ink)}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px 56px}header{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:900;letter-spacing:-.03em}.logo span{color:var(--gold)}.tag{color:var(--muted);max-width:640px;line-height:1.55}
+.badge{border:1px solid var(--line);background:#0b1930;border-radius:999px;padding:9px 13px;color:#cfe2f5;font-size:13px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin:26px 0}@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 50px #0006;margin-bottom:18px}
+h1{font-size:clamp(34px,5vw,56px);line-height:.98;margin:8px 0 14px;letter-spacing:-.045em}h2{margin:0 0 6px;font-size:21px}h3{margin:0 0 8px}
+p{color:var(--muted);line-height:1.6}.gold{color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+.metric{font-size:30px;font-weight:900}.label{color:var(--muted);font-size:13px;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.pill{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800}.high{background:#451d25;color:#ff9a9a}.med{background:#45331d;color:#ffc37a}.low{background:#173d2e;color:#7ee8bd}
+button,select,input{background:#0a1729;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit}button{background:var(--gold);color:#1b1400;border:0;font-weight:900;cursor:pointer}button.secondary{background:#162b47;color:var(--ink);border:1px solid var(--line)}button.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.form{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}@media(max-width:860px){.form{grid-template-columns:1fr 1fr}}
+.action{border-left:4px solid var(--gold);background:#0a1729;border-radius:12px;padding:13px 15px;margin:10px 0}.action b{display:block;margin-bottom:4px}.small{font-size:13px;color:var(--muted);line-height:1.55}
+.bar{height:10px;background:#0a1729;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .4s}
+footer{color:var(--muted);font-size:13px;margin-top:24px;line-height:1.6}img.preview{max-width:100%;border-radius:14px;display:none;margin-top:12px}
+.preset{flex:1;min-width:180px;text-align:left;background:#0a1729;color:var(--ink);border:1px solid var(--line)}.preset b{color:var(--gold);display:block;margin-bottom:4px}
+.step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}.dot{width:30px;height:30px;border-radius:50%;background:#162b47;border:1px solid var(--line);display:grid;place-items:center;font-weight:900;color:var(--gold);flex:none}.dot.done{background:var(--green);color:#04241a;border-color:var(--green)}
+pre{background:#050d1a;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.55;color:#bfe3ff;max-height:300px}
+input[type=range]{width:100%;accent-color:var(--gold);padding:0;border:0;background:transparent}
+.wa{background:#0b2e22;border:1px solid #14532d;border-radius:16px;padding:16px;margin:10px 0}.wa b{color:#7ee8bd}.wa p{color:#d7f5e6;white-space:pre-line}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:860px){.sim{grid-template-columns:1fr}}
+.big{font-size:40px;font-weight:900;color:var(--green)}.warn{color:var(--amber);font-weight:800}.extract td input{width:90px;padding:7px}.extract td:first-child input{width:180px}
+</style></head><body><div class="wrap">
+<header><div><div class="logo">Shelf<span>Sense</span> AI</div><div class="tag">Photo in. Cash rescued. Expiry, stock and margin guard for small shops that cannot afford silent losses.</div></div><div class="badge">A1Asset AI Studio Hackathon · #8 Open/Wildcard · Collins Agbe</div></header>
+
+<section class="hero" style="margin-bottom:0"><div class="card"><div class="badge">Real world problem</div><h1>Stop losing money on shelves you already paid for.</h1>
+<p>Small retailers lose cash to expired goods, stockouts and slow movers hidden in notebooks. ShelfSense turns one shelf or invoice photo into extracted inventory, a cash-rescue plan, and WhatsApp-ready actions in the trader's own language.</p>
+<div class="row"><button onclick="document.getElementById('capture').scrollIntoView({behavior:'smooth'})">1. Capture a photo</button><button class="secondary" onclick="document.getElementById('rescue').scrollIntoView({behavior:'smooth'})">2. Rescue the cash</button>
+<select id="lang" onchange="renderAll()"><option value="en">English alerts</option><option value="pidgin">Pidgin alerts</option><option value="hausa">Hausa alerts</option><option value="yoruba">Yoruba alerts</option><option value="igbo">Igbo alerts</option></select></div>
+<p class="small">Figures are fact-locked: the same naira amounts appear in every language. Only the words change, never the numbers.</p></div>
+<div class="card"><h2>Shop health</h2><div class="metric" id="health">—</div><div class="label">weighted expiry, stock and margin score</div><br><div class="bar"><i id="healthBar" style="width:0%"></i></div>
+<p id="summary"></p><p class="small" id="stressNote"></p></div></section>
+
+<section class="grid" id="metrics"></section><br>
+
+<section class="card" id="capture"><h2>1 · Capture: shelf or invoice photo to inventory</h2>
+<p class="small">In production this step runs as an <b>A1Asset AI Studio</b> vision workflow (see Pipeline inspector below and <code>ai-studio/</code> in the repo). This public demo has no API key, so extraction is <span class="warn">simulated and clearly labeled</span>: pick a seeded demo preset or upload your own photo, review the extracted rows, edit anything wrong, then accept them into stock. Nothing is added until you confirm.</p>
+<div class="row">
+<button class="preset" onclick="extractPreset('shelf')"><b>Demo preset: shelf photo</b><span class="small">Milk, bread, tomato paste facing camera</span></button>
+<button class="preset" onclick="extractPreset('invoice')"><b>Demo preset: supplier invoice</b><span class="small">Indomie, oil, spaghetti line items</span></button>
+<button class="preset" onclick="extractPreset('notebook')"><b>Demo preset: notebook page</b><span class="small">Handwritten stock list, low light</span></button>
+</div>
+<p><label class="small">Or upload your own shelf/invoice photo <input type="file" accept="image/*" onchange="uploadPhoto(event)"></label></p>
+<img class="preview" id="preview" alt="Uploaded shelf or invoice">
+<div id="extractBox"></div></section>
+
+<section class="card"><h2>Live stock risk board</h2><div style="overflow:auto"><table><thead><tr><th>Product</th><th>Qty</th><th>Days to expiry</th><th>Cash tied up</th><th>Risk</th><th>Next move</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="small"><button class="ghost" onclick="exportCsv()">Export stock CSV</button> <span>CSV is a backup for records. The action happens on WhatsApp, below.</span></p></section>
+
+<section class="card" id="rescue"><h2>2 · Cash-rescue simulator</h2>
+<p class="small">Drag the levers. ShelfSense estimates how much of the at-risk cash you recover this week by discounting or bundling slow, expiring stock instead of letting it die on the shelf. Health score and WhatsApp cards rescore live.</p>
+<div class="sim"><div>
+<label class="small">Markdown on high-risk stock: <b id="mdVal">20%</b></label><input type="range" id="markdown" min="0" max="50" value="20" oninput="renderAll()">
+<label class="small">Bundle attach rate (add a fast mover): <b id="bdVal">30%</b></label><input type="range" id="bundle" min="0" max="80" value="30" oninput="renderAll()">
+<label class="small"><input type="checkbox" id="stress" onchange="renderAll()" style="width:auto"> Stress test: +7 days pass with no action</label>
+<p class="small" id="simNote"></p></div>
+<div><div class="label">Estimated cash recovered this week</div><div class="big" id="recovered">₦0</div>
+<div class="label" id="recoveredSub"></div><br>
+<div class="label">Cash still at risk after rescue</div><div class="metric" id="stillRisk">₦0</div>
+<div class="label">Projected shop health after rescue: <b id="projHealth">—</b></div></div></div></section>
+
+<section class="hero" style="margin:0"><div class="card"><h2>3 · WhatsApp action cards</h2><p class="small">Copy-ready cards for the owner, staff or supplier. Figures match the board exactly, in the selected language.</p><div id="waCards"></div></div>
+<div class="card"><h2>Add stock manually</h2><div class="form" style="grid-template-columns:1fr 1fr">
+<input id="name" placeholder="Product name"><input id="qty" type="number" placeholder="Quantity" min="1"><input id="days" type="number" placeholder="Days to expiry" min="0"><input id="cost" type="number" placeholder="Unit cost ₦" min="0"></div>
+<p><button onclick="addItem()">Add and rescore</button></p>
+<p class="small">Try adding milk, quantity 30, 3 days to expiry, unit cost 1800. Board, simulator and cards update immediately.</p>
+<h3>Today's action plan</h3><div id="actions"></div></div></section>
+
+<section class="card" id="inspector"><h2>A1Asset AI Studio pipeline inspector</h2>
+<p class="small">ShelfSense is built as an AI Studio workflow, not a dashboard with AI sprinkled on. Each step below is a Studio node: capture, vision extraction, structured inventory, deterministic risk engine, language-locked alert generation. The inspector shows the live input and output of the current run so judges can audit every figure.</p>
+<div id="steps"></div>
+<h3>Current run payload</h3><pre id="payload">{}</pre></section>
+
+<footer>Original hackathon build by Collins Agbe. Demo data is fictional and extraction in this public demo is simulated and labeled as such. No customer data leaves the browser. Production extraction runs in A1Asset AI Studio; see <code>ai-studio/</code> in the GitHub repo.</footer>
+</div>
+<script>
+let stock=[
+{name:'Peak Milk 400g',qty:42,days:6,cost:1850,sales:5,price:2400},{name:'Indomie Chicken 70g',qty:180,days:74,cost:210,sales:28,price:300},
+{name:'Golden Penny Spaghetti',qty:36,days:18,cost:980,sales:4,price:1300},{name:'Milo 400g',qty:14,days:41,cost:3200,sales:2,price:4200},
+{name:'Coca-Cola 50cl',qty:9,days:29,cost:330,sales:12,price:500},{name:'Bread Loaf',qty:22,days:2,cost:900,sales:9,price:1200},
+{name:'Vegetable Oil 1L',qty:17,days:96,cost:3900,sales:2,price:5200},{name:'Tomato Paste 70g',qty:64,days:12,cost:260,sales:7,price:400}];
+const PRESETS={
+shelf:{label:'Shelf photo (simulated extraction)',rows:[{name:'Peak Milk 400g',qty:18,days:5,cost:1850,sales:5,price:2400,conf:94},{name:'Bread Loaf',qty:15,days:2,cost:900,sales:9,price:1200,conf:91},{name:'Tomato Paste 70g',qty:40,days:11,cost:260,sales:7,price:400,conf:88}]},
+invoice:{label:'Supplier invoice (simulated extraction)',rows:[{name:'Indomie Chicken 70g',qty:200,days:80,cost:205,sales:28,price:300,conf:97},{name:'Vegetable Oil 1L',qty:12,days:110,cost:3850,sales:2,price:5200,conf:96},{name:'Golden Penny Spaghetti',qty:24,days:45,cost:960,sales:4,price:1300,conf:93}]},
+notebook:{label:'Notebook page (simulated extraction)',rows:[{name:'Milo 400g',qty:8,days:20,cost:3200,sales:2,price:4200,conf:82},{name:'Coca-Cola 50cl',qty:24,days:15,cost:330,sales:12,price:500,conf:85}]}};
+let pending=null,lastSource='seeded demo stock';
+const money=n=>'₦'+Math.round(n).toLocaleString('en-NG');
+const $=id=>document.getElementById(id);
+function effDays(x){return x.days-($('stress').checked?7:0)}
+function risk(x){const d=effDays(x),cover=x.qty/Math.max(x.sales,1);if(d<=7||cover>d)return['high','Discount or bundle today'];if(d<=21||x.qty<=12)return['med','Front shelf and watch'];return['low','Healthy']}
+function totals(){let cash=0,atrisk=0,urgent=0,stockouts=0;stock.forEach(x=>{const v=x.qty*x.cost;cash+=v;if(risk(x)[0]==='high'){atrisk+=v;urgent++}if(x.qty/x.sales<2)stockouts++});return{cash,atrisk,urgent,stockouts}}
+function healthScore(atrisk,cash,urgent,stockouts){return Math.max(8,Math.round(100-(cash?atrisk/cash*72:0)-urgent*4-stockouts*3))}
+function rescue(){const md=+$('markdown').value/100,bd=+$('bundle').value/100;let recovered=0,detail=[];
+stock.filter(x=>risk(x)[0]==='high').forEach(x=>{const d=Math.max(effDays(x),0);const sellable=Math.min(x.qty,x.sales*Math.max(d,1)*(1+md*2.2+bd*0.9));const units=Math.round(sellable);const rev=units*x.price*(1-md);const base=Math.min(x.qty,x.sales*Math.max(d,1))*x.price;const gain=Math.max(0,rev-base*0.55);recovered+=gain;detail.push({name:x.name,units,gain:Math.round(gain)})});
+return{recovered:Math.round(recovered),detail,md,bd}}
+const L={
+en:{disc:'Clearance today',reorder:'Reorder today',expires:'days left',tied:'tied up',recover:'estimated recovery',supplier:'Hello, please supply',units:'units',thanks:'Thank you.'},
+pidgin:{disc:'Clearance today, no waste am',reorder:'Buy more today',expires:'days remain',tied:'dey tied up',recover:'money wey fit come back',supplier:'Hello, abeg supply',units:'units',thanks:'Thank you well well.'},
+hausa:{disc:'Rage farashi yau',reorder:'Sake oda yau',expires:'kwana suka rage',tied:'a kulle',recover:'kudin da zai dawo',supplier:'Sannu, don Allah ka kawo',units:'guda',thanks:'Na gode.'},
+yoruba:{disc:'Din owo ku loni',reorder:'Ra si loni',expires:'ojo lo ku',tied:'ti di',recover:'owo ti yoo pada',supplier:'Bawo, jowo mu wa',units:'nkan',thanks:'E se.'},
+igbo:{disc:'Belata onu ahia taa',reorder:'Zuta ozo taa',expires:'ubochi foduru',tied:'ejidere',recover:'ego ga aloghachi',supplier:'Ndewo, biko weta',units:'ihe',thanks:'Daalu.'}};
+function renderAll(){const t=totals(),r=rescue(),lang=L[$('lang').value];
+$('mdVal').textContent=$('markdown').value+'%';$('bdVal').textContent=$('bundle').value+'%';
+const h=healthScore(t.atrisk,t.cash,t.urgent,t.stockouts);$('health').textContent=h+'/100';$('healthBar').style.width=h+'%';
+$('summary').textContent=`${money(t.atrisk)} is sitting in high-risk stock. Rescue plan recovers an estimated ${money(r.recovered)} this week.`;
+$('stressNote').textContent=$('stress').checked?'Stress test on: showing the shelf after 7 more days with no action.':'';
+$('metrics').innerHTML=[[money(t.cash),'cash tied up in stock'],[money(t.atrisk),'cash at expiry risk'],[t.urgent,'urgent products'],[t.stockouts,'stockout warnings']].map(x=>`<div class="card" style="margin:0"><div class="metric">${x[0]}</div><div class="label">${x[1]}</div></div>`).join('');
+$('rows').innerHTML=stock.map(x=>{const[k,move]=risk(x);return`<tr><td><b>${x.name}</b></td><td>${x.qty}</td><td>${effDays(x)}</td><td>${money(x.qty*x.cost)}</td><td><span class="pill ${k}">${k.toUpperCase()}</span></td><td>${move}</td></tr>`}).join('');
+$('recovered').textContent=money(r.recovered);
+$('recoveredSub').textContent=r.detail.length?r.detail.map(d=>`${d.name}: sell ~${d.units} units, ${money(d.gain)}`).join(' · '):'No high-risk stock. Nothing to rescue.';
+const still=Math.max(0,t.atrisk-r.recovered);$('stillRisk').textContent=money(still);
+$('projHealth').textContent=healthScore(still,t.cash,Math.max(0,t.urgent-1),t.stockouts)+'/100';
+$('simNote').textContent='Model: markdown lifts daily sales velocity, bundles attach fast movers to slow stock. Estimates only, figures fact-locked across languages.';
+const sorted=[...stock].sort((a,b)=>(risk(b)[0]==='high')-(risk(a)[0]==='high')||effDays(a)-effDays(b));
+$('actions').innerHTML=sorted.slice(0,4).map(x=>{const low=x.qty/x.sales<2;return`<div class="action"><b>${low?lang.reorder:lang.disc}: ${x.name}</b><span class="small">${x.qty} ${lang.units} · ${effDays(x)} ${lang.expires} · ${money(x.qty*x.cost)} ${lang.tied}</span></div>`}).join('');
+const top=sorted.find(x=>risk(x)[0]==='high'),lowItem=sorted.find(x=>x.qty/x.sales<2);
+let cards='';
+if(top)cards+=`<div class="wa"><b>WhatsApp · clearance card</b><p>${lang.disc}: ${top.name}
+${top.qty} ${lang.units} · ${effDays(top)} ${lang.expires} · ${money(top.qty*top.cost)} ${lang.tied}
+${lang.recover}: ${money(r.recovered)}</p><div class="row"><button class="secondary" onclick="copyCard(this)">Copy card</button><a href="https://wa.me/?text=${encodeURIComponent(lang.disc+': '+top.name+' · '+top.qty+' '+lang.units+' · '+effDays(top)+' '+lang.expires+' · '+money(top.qty*top.cost)+' '+lang.tied)}" target="_blank" rel="noopener"><button>Send on WhatsApp</button></a></div></div>`;
+if(lowItem)cards+=`<div class="wa"><b>WhatsApp · supplier reorder card</b><p>${lang.supplier} ${Math.max(24,lowItem.sales*7)} ${lang.units} ${lowItem.name}. ${lang.thanks}</p><div class="row"><button class="secondary" onclick="copyCard(this)">Copy card</button><a href="https://wa.me/?text=${encodeURIComponent(lang.supplier+' '+Math.max(24,lowItem.sales*7)+' '+lang.units+' '+lowItem.name+'. '+lang.thanks)}" target="_blank" rel="noopener"><button>Send on WhatsApp</button></a></div></div>`;
+$('waCards').innerHTML=cards||'<p class="small">No urgent cards today.</p>';
+renderInspector(t,r,h)}
+function renderInspector(t,r,h){const steps=[
+['Capture','Shelf/invoice photo or stock list enters AI Studio',lastSource],
+['Vision extraction','Studio model reads product, quantity, expiry, cost',pending?pending.rows.length+' rows awaiting your confirmation':'no pending extraction'],
+['Structured inventory','Rows validated, duplicates merged, owner confirms',stock.length+' products on board'],
+['Risk engine','Deterministic scoring: expiry, cover, velocity, cash at risk',money(t.atrisk)+' at risk · health '+h+'/100'],
+['Cash rescue','Markdown + bundle simulator estimates recovery',money(r.recovered)+' estimated recovery'],
+['Language alerts','Fact-locked figures rendered in 5 languages',$('lang').selectedOptions[0].textContent]];
+$('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div class="dot done">${i+1}</div><div><b>${s[0]}</b><div class="small">${s[1]}</div><div class="small gold">${s[2]}</div></div></div>`).join('');
+$('payload').textContent=JSON.stringify({workflow:'shelfsense-ai-studio-v2',source:lastSource,extraction_mode:'simulated_demo_labeled',products:stock.length,cash_tied_up_ngn:Math.round(t.cash),cash_at_risk_ngn:Math.round(t.atrisk),health:h,markdown_pct:+$('markdown').value,bundle_pct:+$('bundle').value,stress_plus_7d:$('stress').checked,estimated_recovery_ngn:r.recovered,alert_language:$('lang').value,figures_fact_locked:true},null,2)}
+function extractPreset(k){pending=JSON.parse(JSON.stringify(PRESETS[k]));lastSource=PRESETS[k].label;showExtract()}
+function uploadPhoto(e){const f=e.target.files[0];if(!f)return;const img=$('preview');img.src=URL.createObjectURL(f);img.style.display='block';
+pending=JSON.parse(JSON.stringify(PRESETS.shelf));pending.label='Your photo: '+f.name+' (simulated extraction, edit rows to match)';lastSource=pending.label;showExtract()}
+function showExtract(){$('extractBox').innerHTML=`<h3>${pending.label}</h3><p class="small"><span class="warn">Simulated extraction for this public demo.</span> Production runs this step in A1Asset AI Studio. Check every row, edit if needed, then accept.</p>
+<div style="overflow:auto"><table class="extract"><thead><tr><th>Product</th><th>Qty</th><th>Days</th><th>Unit cost ₦</th><th>Confidence</th></tr></thead><tbody>
+${pending.rows.map((x,i)=>`<tr><td><input value="${x.name}" onchange="pending.rows[${i}].name=this.value"></td><td><input type="number" value="${x.qty}" onchange="pending.rows[${i}].qty=+this.value"></td><td><input type="number" value="${x.days}" onchange="pending.rows[${i}].days=+this.value"></td><td><input type="number" value="${x.cost}" onchange="pending.rows[${i}].cost=+this.value"></td><td>${x.conf}%</td></tr>`).join('')}
+</tbody></table></div><p class="row"><button onclick="acceptExtract()">Accept into stock and rescore</button><button class="secondary" onclick="pending=null;$('extractBox').innerHTML='';renderAll()">Discard</button></p>`;renderAll()}
+function acceptExtract(){if(!pending)return;pending.rows.forEach(r=>{const ex=stock.find(x=>x.name.toLowerCase()===r.name.toLowerCase());if(ex){ex.qty+=r.qty;ex.days=Math.min(ex.days,r.days)}else stock.unshift(r)});
+lastSource=pending.label+' → accepted by owner';pending=null;$('extractBox').innerHTML='<p class="small gold">Extracted rows accepted. Board, simulator and WhatsApp cards rescored.</p>';renderAll();
+document.getElementById('rescue').scrollIntoView({behavior:'smooth'})}
+function addItem(){const n=$('name').value.trim();if(!n)return alert('Enter a product name');stock.unshift({name:n,qty:+$('qty').value||1,days:+$('days').value||30,cost:+$('cost').value||0,sales:3,price:Math.round((+$('cost').value||0)*1.3)});lastSource='manual entry: '+n;renderAll()}
+function copyCard(btn){const text=btn.closest('.wa').querySelector('p').innerText;navigator.clipboard&&navigator.clipboard.writeText(text);btn.textContent='Copied'}
+function exportCsv(){const csv='product,quantity,days_to_expiry,unit_cost\n'+stock.map(x=>[x.name,x.qty,effDays(x),x.cost].join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='shelfsense-stock.csv';a.click()}
+renderAll();
+</script></body></html>
