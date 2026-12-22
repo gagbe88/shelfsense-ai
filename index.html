@@ -3,80 +3,202 @@
 <title>ShelfSense AI — Cash rescue for small shops</title>
 <meta name="description" content="ShelfSense AI turns a shelf or invoice photo into extracted inventory, a cash-rescue plan, and WhatsApp-ready actions in five Nigerian languages. Built for the A1Asset AI Studio Hackathon.">
 <style>
-:root{--bg:#07111f;--panel:#0e1d33;--panel2:#12263f;--ink:#eef6ff;--muted:#9fb3c8;--gold:#f5c451;--green:#35d99a;--red:#ff6b6b;--amber:#ffb454;--line:#223a59}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1d3a5f,transparent),var(--bg);color:var(--ink)}
-.wrap{max-width:1180px;margin:auto;padding:28px 20px 56px}header{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
-.logo{font-size:28px;font-weight:900;letter-spacing:-.03em}.logo span{color:var(--gold)}.tag{color:var(--muted);max-width:640px;line-height:1.55}
-.badge{border:1px solid var(--line);background:#0b1930;border-radius:999px;padding:9px 13px;color:#cfe2f5;font-size:13px}
-.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin:26px 0}@media(max-width:860px){.hero{grid-template-columns:1fr}}
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 50px #0006;margin-bottom:18px}
-h1{font-size:clamp(34px,5vw,56px);line-height:.98;margin:8px 0 14px;letter-spacing:-.045em}h2{margin:0 0 6px;font-size:21px}h3{margin:0 0 8px}
-p{color:var(--muted);line-height:1.6}.gold{color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
-.metric{font-size:30px;font-weight:900}.label{color:var(--muted);font-size:13px;margin-top:4px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-.pill{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800}.high{background:#451d25;color:#ff9a9a}.med{background:#45331d;color:#ffc37a}.low{background:#173d2e;color:#7ee8bd}
-button,select,input{background:#0a1729;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit}button{background:var(--gold);color:#1b1400;border:0;font-weight:900;cursor:pointer}button.secondary{background:#162b47;color:var(--ink);border:1px solid var(--line)}button.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.form{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}@media(max-width:860px){.form{grid-template-columns:1fr 1fr}}
-.action{border-left:4px solid var(--gold);background:#0a1729;border-radius:12px;padding:13px 15px;margin:10px 0}.action b{display:block;margin-bottom:4px}.small{font-size:13px;color:var(--muted);line-height:1.55}
-.bar{height:10px;background:#0a1729;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .4s}
-footer{color:var(--muted);font-size:13px;margin-top:24px;line-height:1.6}img.preview{max-width:100%;border-radius:14px;display:none;margin-top:12px}
-.preset{flex:1;min-width:180px;text-align:left;background:#0a1729;color:var(--ink);border:1px solid var(--line)}.preset b{color:var(--gold);display:block;margin-bottom:4px}
-.step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}.dot{width:30px;height:30px;border-radius:50%;background:#162b47;border:1px solid var(--line);display:grid;place-items:center;font-weight:900;color:var(--gold);flex:none}.dot.done{background:var(--green);color:#04241a;border-color:var(--green)}
-pre{background:#050d1a;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.55;color:#bfe3ff;max-height:300px}
-input[type=range]{width:100%;accent-color:var(--gold);padding:0;border:0;background:transparent}
-.wa{background:#0b2e22;border:1px solid #14532d;border-radius:16px;padding:16px;margin:10px 0}.wa b{color:#7ee8bd}.wa p{color:#d7f5e6;white-space:pre-line}
-.sim{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:860px){.sim{grid-template-columns:1fr}}
-.big{font-size:40px;font-weight:900;color:var(--green)}.warn{color:var(--amber);font-weight:800}.extract td input{width:90px;padding:7px}.extract td:first-child input{width:180px}
-</style></head><body><div class="wrap">
-<header><div><div class="logo">Shelf<span>Sense</span> AI</div><div class="tag">Photo in. Cash rescued. Expiry, stock and margin guard for small shops that cannot afford silent losses.</div></div><div class="badge">A1Asset AI Studio Hackathon · #8 Open/Wildcard · Collins Agbe</div></header>
+:root{--paper:#faf9f5;--surface:#fff;--ink:#17211b;--muted:#68736b;--faint:#9aa39c;--line:#e3e1d8;--line2:#efede5;--forest:#175c38;--forest-d:#0f4228;--amber:#b45309;--red:#b3261e;--red-bg:#fbeae8;--amber-bg:#fdf3e3;--green-bg:#e7f2ea}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.num,td.metric,.kpi b{font-variant-numeric:tabular-nums}
+a{color:var(--forest)}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(250,249,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topin{max-width:1240px;margin:auto;padding:0 28px;height:60px;display:flex;align-items:center;gap:28px}
+.logo{font-weight:700;letter-spacing:-.02em;font-size:17px;display:flex;align-items:center;gap:10px}
+.mark{width:26px;height:26px;background:var(--forest);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;border-radius:6px}
+nav{display:flex;gap:22px;margin-left:auto}nav a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:500}nav a:hover{color:var(--ink)}
+.meta{font-size:12.5px;color:var(--faint);border-left:1px solid var(--line);padding-left:22px}
+@media(max-width:900px){nav,.meta{display:none}}
+.wrap{max-width:1240px;margin:auto;padding:0 28px 72px}
+@media(max-width:640px){.wrap,.topin{padding-left:18px;padding-right:18px}}
+/* hero */
+.hero{display:grid;grid-template-columns:1.5fr .9fr;gap:56px;padding:56px 0 44px;border-bottom:1px solid var(--line)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:32px;padding-top:36px}}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--forest);margin-bottom:18px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(38px,4.6vw,58px);line-height:1.04;letter-spacing:-.015em;margin:0 0 20px}
+h1 em{font-style:italic;color:var(--forest)}
+.lede{font-size:17px;color:#3d4740;max-width:560px;margin:0 0 28px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,select,input{font:inherit;font-size:14px}
+button{background:var(--forest);color:#fff;border:1px solid var(--forest);border-radius:8px;padding:10px 18px;font-weight:600;cursor:pointer}
+button:hover{background:var(--forest-d)}
+button.secondary{background:var(--surface);color:var(--ink);border-color:#cfccc0}
+button.secondary:hover{border-color:var(--ink)}
+button.ghost{background:none;border:none;color:var(--forest);padding:6px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+select,input[type=text],input[type=number]{background:var(--surface);border:1px solid #cfccc0;border-radius:8px;padding:10px 12px;color:var(--ink)}
+select:focus,input:focus{outline:2px solid var(--forest);outline-offset:1px}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+/* health panel */
+.health{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:24px;align-self:start}
+.health h2,.sec h2{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.score{display:flex;align-items:baseline;gap:8px}.score b{font-family:Georgia,serif;font-weight:400;font-size:64px;line-height:1;letter-spacing:-.02em}
+.score span{color:var(--faint);font-size:15px}
+.bar{height:6px;background:var(--line2);border-radius:99px;margin:18px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--forest);border-radius:99px;transition:width .5s ease}
+.health p{margin:0;color:#3d4740;font-size:14.5px}.warn{color:var(--amber);font-weight:600}
+/* KPI strip */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.kpi{padding:26px 24px 26px 0;border-right:1px solid var(--line2)}.kpi+.kpi{padding-left:24px}.kpi:last-child{border-right:0}
+.kpi b{display:block;font-size:30px;font-weight:650;letter-spacing:-.02em}
+.kpi span{font-size:13px;color:var(--muted)}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.kpi{border-bottom:1px solid var(--line2)}}
+/* sections */
+.sec{padding:44px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:64px 1fr;gap:20px;margin-bottom:26px}
+.step-no{font-family:Georgia,serif;font-style:italic;font-size:22px;color:var(--forest)}
+.sec h3{font-size:24px;font-weight:650;letter-spacing:-.02em;margin:0 0 6px}
+.sec .sub{color:var(--muted);max-width:720px;margin:0;font-size:14.5px}
+.small{font-size:13px;color:var(--muted)}
+/* presets */
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+@media(max-width:900px){.presets{grid-template-columns:1fr}}
+.preset{text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px;cursor:pointer}
+.preset:hover{border-color:var(--forest)}
+.preset b{display:block;font-size:15px;margin-bottom:4px}.preset span{font-size:13px;color:var(--muted);font-weight:400}
+.upload{border:1px dashed #c9c6b8;border-radius:12px;padding:18px;background:var(--surface);font-size:14px;color:var(--muted)}
+img.preview{max-width:100%;border-radius:12px;display:none;margin-top:14px;border:1px solid var(--line)}
+/* tables */
+.tbl{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);padding:13px 16px;border-bottom:1px solid var(--line);background:#fcfbf8}
+td{padding:13px 16px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tr:last-child td{border-bottom:0}tbody tr:hover{background:#fcfbf7}
+td.r,th.r{text-align:right}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:99px}
+.tag.high{background:var(--red-bg);color:var(--red)}.tag.med{background:var(--amber-bg);color:var(--amber)}.tag.low{background:var(--green-bg);color:var(--forest)}
+.extract td input{width:96px;padding:7px 9px}.extract td:first-child input{width:200px}
+/* chart */
+.chart{margin-top:26px}
+.crow{display:grid;grid-template-columns:190px 1fr 96px;gap:16px;align-items:center;padding:7px 0;font-size:13.5px}
+.crow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3d4740}
+.crow b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.track{height:14px;background:var(--line2);border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:#b9c4bb;transition:width .5s ease}
+.track i.high{background:var(--red)}.track i.med{background:#d99a3d}.track i.low{background:var(--forest)}
+@media(max-width:640px){.crow{grid-template-columns:120px 1fr 80px}}
+/* simulator */
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+@media(max-width:900px){.sim{grid-template-columns:1fr;gap:32px}}
+.lever{margin-bottom:26px}.lever label{display:flex;justify-content:space-between;font-size:14px;font-weight:550;margin-bottom:10px}
+.lever label b{font-variant-numeric:tabular-nums;color:var(--forest)}
+input[type=range]{width:100%;accent-color:var(--forest);height:28px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}.check input{margin-top:3px;accent-color:var(--forest);width:16px;height:16px}
+.out{border-left:1px solid var(--line);padding-left:40px}
+@media(max-width:900px){.out{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:28px}}
+.out .lab{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.big{font-family:Georgia,serif;font-size:54px;line-height:1.05;letter-spacing:-.02em;color:var(--forest);margin:6px 0}
+.out .sub2{font-size:13.5px;color:var(--muted);margin-bottom:24px}
+.out .metric{font-size:26px;font-weight:650;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+/* two col */
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:56px}
+@media(max-width:900px){.cols{grid-template-columns:1fr;gap:36px}}
+.wa{border:1px solid var(--line);border-left:3px solid var(--forest);background:var(--surface);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+.wa b{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--forest)}
+.wa p{white-space:pre-line;margin:10px 0 14px;font-size:15px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.action{padding:13px 0;border-bottom:1px solid var(--line2)}.action:last-child{border:0}
+.action b{display:block;font-size:14.5px}.action span{font-size:13px;color:var(--muted)}
+h4{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:30px 0 6px}
+/* pipeline */
+.steps{border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:44px 220px 1fr auto;gap:18px;padding:15px 0;border-bottom:1px solid var(--line2);align-items:baseline;font-size:14px}
+.step .n{font-family:Georgia,serif;font-style:italic;color:var(--faint)}
+.step b{font-weight:600}.step .d{color:var(--muted)}.step .v{color:var(--forest);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.step{grid-template-columns:32px 1fr}.step .d,.step .v{grid-column:2;text-align:left}}
+pre{background:#17211b;color:#cfe3d4;border-radius:12px;padding:20px;overflow:auto;font-size:12.5px;line-height:1.6;max-height:320px}
+footer{padding:36px 0 0;color:var(--muted);font-size:13px;max-width:760px}
+</style></head><body>
+<div class="top"><div class="topin">
+<div class="logo"><span class="mark">S</span>ShelfSense AI</div>
+<nav><a href="#capture">Capture</a><a href="#board">Risk board</a><a href="#rescue">Cash rescue</a><a href="#actions-sec">WhatsApp cards</a><a href="#inspector">Pipeline</a></nav>
+<div class="meta">A1Asset AI Studio Hackathon · Open/Wildcard</div>
+</div></div>
+<div class="wrap">
 
-<section class="hero" style="margin-bottom:0"><div class="card"><div class="badge">Real world problem</div><h1>Stop losing money on shelves you already paid for.</h1>
-<p>Small retailers lose cash to expired goods, stockouts and slow movers hidden in notebooks. ShelfSense turns one shelf or invoice photo into extracted inventory, a cash-rescue plan, and WhatsApp-ready actions in the trader's own language.</p>
-<div class="row"><button onclick="document.getElementById('capture').scrollIntoView({behavior:'smooth'})">1. Capture a photo</button><button class="secondary" onclick="document.getElementById('rescue').scrollIntoView({behavior:'smooth'})">2. Rescue the cash</button>
-<select id="lang" onchange="renderAll()"><option value="en">English alerts</option><option value="pidgin">Pidgin alerts</option><option value="hausa">Hausa alerts</option><option value="yoruba">Yoruba alerts</option><option value="igbo">Igbo alerts</option></select></div>
-<p class="small">Figures are fact-locked: the same naira amounts appear in every language. Only the words change, never the numbers.</p></div>
-<div class="card"><h2>Shop health</h2><div class="metric" id="health">—</div><div class="label">weighted expiry, stock and margin score</div><br><div class="bar"><i id="healthBar" style="width:0%"></i></div>
-<p id="summary"></p><p class="small" id="stressNote"></p></div></section>
-
-<section class="grid" id="metrics"></section><br>
-
-<section class="card" id="capture"><h2>1 · Capture: shelf or invoice photo to inventory</h2>
-<p class="small">In production this step runs as an <b>A1Asset AI Studio</b> vision workflow (see Pipeline inspector below and <code>ai-studio/</code> in the repo). This public demo has no API key, so extraction is <span class="warn">simulated and clearly labeled</span>: pick a seeded demo preset or upload your own photo, review the extracted rows, edit anything wrong, then accept them into stock. Nothing is added until you confirm.</p>
+<section class="hero">
+<div>
+<div class="eyebrow">Expiry, stock and margin guard for small shops</div>
+<h1>Stop losing money on shelves <em>you already paid for.</em></h1>
+<p class="lede">Small retailers lose cash to expired goods, stockouts and slow movers hidden in notebooks. ShelfSense turns one shelf or invoice photo into extracted inventory, a cash-rescue plan, and WhatsApp-ready actions in the trader's own language.</p>
 <div class="row">
-<button class="preset" onclick="extractPreset('shelf')"><b>Demo preset: shelf photo</b><span class="small">Milk, bread, tomato paste facing camera</span></button>
-<button class="preset" onclick="extractPreset('invoice')"><b>Demo preset: supplier invoice</b><span class="small">Indomie, oil, spaghetti line items</span></button>
-<button class="preset" onclick="extractPreset('notebook')"><b>Demo preset: notebook page</b><span class="small">Handwritten stock list, low light</span></button>
+<button onclick="document.getElementById('capture').scrollIntoView({behavior:'smooth'})">Capture a photo</button>
+<button class="secondary" onclick="document.getElementById('rescue').scrollIntoView({behavior:'smooth'})">Rescue the cash</button>
+<select id="lang" onchange="renderAll()" aria-label="Alert language"><option value="en">English alerts</option><option value="pidgin">Pidgin alerts</option><option value="hausa">Hausa alerts</option><option value="yoruba">Yoruba alerts</option><option value="igbo">Igbo alerts</option></select>
 </div>
-<p><label class="small">Or upload your own shelf/invoice photo <input type="file" accept="image/*" onchange="uploadPhoto(event)"></label></p>
+<p class="note">Figures are fact-locked: the same naira amounts appear in every language. Only the words change, never the numbers.</p>
+</div>
+<aside class="health"><h2>Shop health</h2>
+<div class="score"><b id="health">—</b><span>/ 100</span></div>
+<div class="bar"><i id="healthBar" style="width:0%"></i></div>
+<p id="summary"></p><p class="small warn" id="stressNote" style="margin-top:8px"></p>
+<p class="small" style="margin-top:10px">Weighted expiry, stock cover and margin score, rescored live as stock changes.</p></aside>
+</section>
+
+<section class="kpis" id="metrics"></section>
+
+<section class="sec" id="capture">
+<div class="sec-head"><div class="step-no">01</div><div><h3>Capture: photo to inventory</h3>
+<p class="sub">In production this runs as an A1Asset AI Studio vision workflow (see the pipeline inspector). This public demo has no API key, so extraction is <span class="warn">simulated and clearly labeled</span>: pick a seeded preset or upload your own photo, review and edit the rows, then accept them into stock. Nothing is added until you confirm.</p></div></div>
+<div class="presets">
+<button class="preset" onclick="extractPreset('shelf')"><b>Shelf photo</b><span>Demo preset · milk, bread, tomato paste facing camera</span></button>
+<button class="preset" onclick="extractPreset('invoice')"><b>Supplier invoice</b><span>Demo preset · Indomie, oil, spaghetti line items</span></button>
+<button class="preset" onclick="extractPreset('notebook')"><b>Notebook page</b><span>Demo preset · handwritten stock list, low light</span></button>
+</div>
+<div class="upload"><label>Or upload your own shelf or invoice photo &nbsp;<input type="file" accept="image/*" onchange="uploadPhoto(event)"></label></div>
 <img class="preview" id="preview" alt="Uploaded shelf or invoice">
-<div id="extractBox"></div></section>
+<div id="extractBox" style="margin-top:22px"></div>
+</section>
 
-<section class="card"><h2>Live stock risk board</h2><div style="overflow:auto"><table><thead><tr><th>Product</th><th>Qty</th><th>Days to expiry</th><th>Cash tied up</th><th>Risk</th><th>Next move</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p class="small"><button class="ghost" onclick="exportCsv()">Export stock CSV</button> <span>CSV is a backup for records. The action happens on WhatsApp, below.</span></p></section>
+<section class="sec" id="board">
+<div class="sec-head"><div class="step-no">02</div><div><h3>Live stock risk board</h3>
+<p class="sub">Every product ranked by what it can cost you. Cash tied up is quantity times unit cost; risk combines days to expiry with sales cover.</p></div></div>
+<div class="tbl"><table><thead><tr><th>Product</th><th class="r">Qty</th><th class="r">Days to expiry</th><th class="r">Cash tied up</th><th>Risk</th><th>Next move</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="chart"><h4>Cash tied up by product</h4><div id="chart"></div>
+<p class="small" style="margin-top:14px"><button class="ghost" onclick="exportCsv()">Export stock CSV</button> &nbsp;CSV is a backup for records. The action happens on WhatsApp, below.</p></div>
+</section>
 
-<section class="card" id="rescue"><h2>2 · Cash-rescue simulator</h2>
-<p class="small">Drag the levers. ShelfSense estimates how much of the at-risk cash you recover this week by discounting or bundling slow, expiring stock instead of letting it die on the shelf. Health score and WhatsApp cards rescore live.</p>
+<section class="sec" id="rescue">
+<div class="sec-head"><div class="step-no">03</div><div><h3>Cash-rescue simulator</h3>
+<p class="sub">Drag the levers. ShelfSense estimates how much at-risk cash you recover this week by discounting or bundling slow, expiring stock instead of letting it die on the shelf.</p></div></div>
 <div class="sim"><div>
-<label class="small">Markdown on high-risk stock: <b id="mdVal">20%</b></label><input type="range" id="markdown" min="0" max="50" value="20" oninput="renderAll()">
-<label class="small">Bundle attach rate (add a fast mover): <b id="bdVal">30%</b></label><input type="range" id="bundle" min="0" max="80" value="30" oninput="renderAll()">
-<label class="small"><input type="checkbox" id="stress" onchange="renderAll()" style="width:auto"> Stress test: +7 days pass with no action</label>
-<p class="small" id="simNote"></p></div>
-<div><div class="label">Estimated cash recovered this week</div><div class="big" id="recovered">₦0</div>
-<div class="label" id="recoveredSub"></div><br>
-<div class="label">Cash still at risk after rescue</div><div class="metric" id="stillRisk">₦0</div>
-<div class="label">Projected shop health after rescue: <b id="projHealth">—</b></div></div></div></section>
+<div class="lever"><label>Markdown on high-risk stock <b id="mdVal">20%</b></label><input type="range" id="markdown" min="0" max="50" value="20" oninput="renderAll()"></div>
+<div class="lever"><label>Bundle attach rate (add a fast mover) <b id="bdVal">30%</b></label><input type="range" id="bundle" min="0" max="80" value="30" oninput="renderAll()"></div>
+<label class="check"><input type="checkbox" id="stress" onchange="renderAll()"><span>Stress test: 7 more days pass with no action</span></label>
+<p class="small" id="simNote" style="margin-top:18px"></p></div>
+<div class="out">
+<div class="lab">Estimated cash recovered this week</div><div class="big" id="recovered">₦0</div>
+<div class="sub2" id="recoveredSub"></div>
+<div class="lab">Cash still at risk after rescue</div><div class="metric" id="stillRisk">₦0</div>
+<p class="small" style="margin-top:14px">Projected shop health after rescue: <b id="projHealth">—</b></p>
+</div></div>
+</section>
 
-<section class="hero" style="margin:0"><div class="card"><h2>3 · WhatsApp action cards</h2><p class="small">Copy-ready cards for the owner, staff or supplier. Figures match the board exactly, in the selected language.</p><div id="waCards"></div></div>
-<div class="card"><h2>Add stock manually</h2><div class="form" style="grid-template-columns:1fr 1fr">
-<input id="name" placeholder="Product name"><input id="qty" type="number" placeholder="Quantity" min="1"><input id="days" type="number" placeholder="Days to expiry" min="0"><input id="cost" type="number" placeholder="Unit cost ₦" min="0"></div>
-<p><button onclick="addItem()">Add and rescore</button></p>
-<p class="small">Try adding milk, quantity 30, 3 days to expiry, unit cost 1800. Board, simulator and cards update immediately.</p>
-<h3>Today's action plan</h3><div id="actions"></div></div></section>
+<section class="sec" id="actions-sec">
+<div class="sec-head"><div class="step-no">04</div><div><h3>Act on it today</h3>
+<p class="sub">Copy-ready WhatsApp cards for the owner, staff or supplier, in the selected language, with figures matching the board exactly.</p></div></div>
+<div class="cols"><div id="waCards"></div>
+<div>
+<h4 style="margin-top:0">Add stock manually</h4>
+<div class="form">
+<input id="name" placeholder="Product name"><input id="qty" type="number" placeholder="Quantity" min="1">
+<input id="days" type="number" placeholder="Days to expiry" min="0"><input id="cost" type="number" placeholder="Unit cost ₦" min="0"></div>
+<button onclick="addItem()">Add and rescore</button>
+<p class="small" style="margin-top:12px">Try milk, quantity 30, 3 days to expiry, unit cost 1800. Board, simulator and cards update immediately.</p>
+<h4>Today's action plan</h4><div id="actions"></div>
+</div></div>
+</section>
 
-<section class="card" id="inspector"><h2>A1Asset AI Studio pipeline inspector</h2>
-<p class="small">ShelfSense is built as an AI Studio workflow, not a dashboard with AI sprinkled on. Each step below is a Studio node: capture, vision extraction, structured inventory, deterministic risk engine, language-locked alert generation. The inspector shows the live input and output of the current run so judges can audit every figure.</p>
-<div id="steps"></div>
-<h3>Current run payload</h3><pre id="payload">{}</pre></section>
+<section class="sec" id="inspector" style="border-bottom:0">
+<div class="sec-head"><div class="step-no">05</div><div><h3>A1Asset AI Studio pipeline inspector</h3>
+<p class="sub">ShelfSense is built as an AI Studio workflow, not a dashboard with AI sprinkled on. Each step is a Studio node; the inspector shows the live output of the current run so judges can audit every figure.</p></div></div>
+<div class="steps" id="steps"></div>
+<h4>Current run payload</h4><pre id="payload">{}</pre>
+</section>
 
 <footer>Original hackathon build by Collins Agbe. Demo data is fictional and extraction in this public demo is simulated and labeled as such. No customer data leaves the browser. Production extraction runs in A1Asset AI Studio; see <code>ai-studio/</code> in the GitHub repo.</footer>
 </div>
@@ -108,11 +230,11 @@ yoruba:{disc:'Din owo ku loni',reorder:'Ra si loni',expires:'ojo lo ku',tied:'ti
 igbo:{disc:'Belata onu ahia taa',reorder:'Zuta ozo taa',expires:'ubochi foduru',tied:'ejidere',recover:'ego ga aloghachi',supplier:'Ndewo, biko weta',units:'ihe',thanks:'Daalu.'}};
 function renderAll(){const t=totals(),r=rescue(),lang=L[$('lang').value];
 $('mdVal').textContent=$('markdown').value+'%';$('bdVal').textContent=$('bundle').value+'%';
-const h=healthScore(t.atrisk,t.cash,t.urgent,t.stockouts);$('health').textContent=h+'/100';$('healthBar').style.width=h+'%';
+const h=healthScore(t.atrisk,t.cash,t.urgent,t.stockouts);$('health').textContent=h;$('healthBar').style.width=h+'%';
 $('summary').textContent=`${money(t.atrisk)} is sitting in high-risk stock. Rescue plan recovers an estimated ${money(r.recovered)} this week.`;
 $('stressNote').textContent=$('stress').checked?'Stress test on: showing the shelf after 7 more days with no action.':'';
-$('metrics').innerHTML=[[money(t.cash),'cash tied up in stock'],[money(t.atrisk),'cash at expiry risk'],[t.urgent,'urgent products'],[t.stockouts,'stockout warnings']].map(x=>`<div class="card" style="margin:0"><div class="metric">${x[0]}</div><div class="label">${x[1]}</div></div>`).join('');
-$('rows').innerHTML=stock.map(x=>{const[k,move]=risk(x);return`<tr><td><b>${x.name}</b></td><td>${x.qty}</td><td>${effDays(x)}</td><td>${money(x.qty*x.cost)}</td><td><span class="pill ${k}">${k.toUpperCase()}</span></td><td>${move}</td></tr>`}).join('');
+$('metrics').innerHTML=[[money(t.cash),'cash tied up in stock'],[money(t.atrisk),'cash at expiry risk'],[t.urgent,'urgent products'],[t.stockouts,'stockout warnings']].map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+$('rows').innerHTML=stock.map(x=>{const[k,move]=risk(x);return`<tr><td><b>${x.name}</b></td><td class="r num">${x.qty}</td><td class="r num">${effDays(x)}</td><td class="r num">${money(x.qty*x.cost)}</td><td><span class="tag ${k}">${k.toUpperCase()}</span></td><td>${move}</td></tr>`}).join('');
 $('recovered').textContent=money(r.recovered);
 $('recoveredSub').textContent=r.detail.length?r.detail.map(d=>`${d.name}: sell ~${d.units} units, ${money(d.gain)}`).join(' · '):'No high-risk stock. Nothing to rescue.';
 const still=Math.max(0,t.atrisk-r.recovered);$('stillRisk').textContent=money(still);
@@ -127,7 +249,8 @@ ${top.qty} ${lang.units} · ${effDays(top)} ${lang.expires} · ${money(top.qty*t
 ${lang.recover}: ${money(r.recovered)}</p><div class="row"><button class="secondary" onclick="copyCard(this)">Copy card</button><a href="https://wa.me/?text=${encodeURIComponent(lang.disc+': '+top.name+' · '+top.qty+' '+lang.units+' · '+effDays(top)+' '+lang.expires+' · '+money(top.qty*top.cost)+' '+lang.tied)}" target="_blank" rel="noopener"><button>Send on WhatsApp</button></a></div></div>`;
 if(lowItem)cards+=`<div class="wa"><b>WhatsApp · supplier reorder card</b><p>${lang.supplier} ${Math.max(24,lowItem.sales*7)} ${lang.units} ${lowItem.name}. ${lang.thanks}</p><div class="row"><button class="secondary" onclick="copyCard(this)">Copy card</button><a href="https://wa.me/?text=${encodeURIComponent(lang.supplier+' '+Math.max(24,lowItem.sales*7)+' '+lang.units+' '+lowItem.name+'. '+lang.thanks)}" target="_blank" rel="noopener"><button>Send on WhatsApp</button></a></div></div>`;
 $('waCards').innerHTML=cards||'<p class="small">No urgent cards today.</p>';
-renderInspector(t,r,h)}
+renderChart();renderInspector(t,r,h)}
+function renderChart(){const max=Math.max(...stock.map(x=>x.qty*x.cost),1);$('chart').innerHTML=[...stock].sort((a,b)=>b.qty*b.cost-a.qty*a.cost).slice(0,6).map(x=>{const v=x.qty*x.cost,k=risk(x)[0];return `<div class="crow"><span>${x.name}</span><div class="track"><i class="${k}" style="width:${Math.round(v/max*100)}%"></i></div><b>${money(v)}</b></div>`}).join('')}
 function renderInspector(t,r,h){const steps=[
 ['Capture','Shelf/invoice photo or stock list enters AI Studio',lastSource],
 ['Vision extraction','Studio model reads product, quantity, expiry, cost',pending?pending.rows.length+' rows awaiting your confirmation':'no pending extraction'],
@@ -135,17 +258,17 @@ function renderInspector(t,r,h){const steps=[
 ['Risk engine','Deterministic scoring: expiry, cover, velocity, cash at risk',money(t.atrisk)+' at risk · health '+h+'/100'],
 ['Cash rescue','Markdown + bundle simulator estimates recovery',money(r.recovered)+' estimated recovery'],
 ['Language alerts','Fact-locked figures rendered in 5 languages',$('lang').selectedOptions[0].textContent]];
-$('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div class="dot done">${i+1}</div><div><b>${s[0]}</b><div class="small">${s[1]}</div><div class="small gold">${s[2]}</div></div></div>`).join('');
+$('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div class="n">${i+1}.</div><b>${s[0]}</b><div class="d">${s[1]}</div><div class="v">${s[2]}</div></div>`).join('');
 $('payload').textContent=JSON.stringify({workflow:'shelfsense-ai-studio-v2',source:lastSource,extraction_mode:'simulated_demo_labeled',products:stock.length,cash_tied_up_ngn:Math.round(t.cash),cash_at_risk_ngn:Math.round(t.atrisk),health:h,markdown_pct:+$('markdown').value,bundle_pct:+$('bundle').value,stress_plus_7d:$('stress').checked,estimated_recovery_ngn:r.recovered,alert_language:$('lang').value,figures_fact_locked:true},null,2)}
 function extractPreset(k){pending=JSON.parse(JSON.stringify(PRESETS[k]));lastSource=PRESETS[k].label;showExtract()}
 function uploadPhoto(e){const f=e.target.files[0];if(!f)return;const img=$('preview');img.src=URL.createObjectURL(f);img.style.display='block';
 pending=JSON.parse(JSON.stringify(PRESETS.shelf));pending.label='Your photo: '+f.name+' (simulated extraction, edit rows to match)';lastSource=pending.label;showExtract()}
 function showExtract(){$('extractBox').innerHTML=`<h3>${pending.label}</h3><p class="small"><span class="warn">Simulated extraction for this public demo.</span> Production runs this step in A1Asset AI Studio. Check every row, edit if needed, then accept.</p>
-<div style="overflow:auto"><table class="extract"><thead><tr><th>Product</th><th>Qty</th><th>Days</th><th>Unit cost ₦</th><th>Confidence</th></tr></thead><tbody>
+<div style="overflow:auto"><div class="tbl"><table class="extract"><thead><tr><th>Product</th><th>Qty</th><th>Days</th><th>Unit cost ₦</th><th>Confidence</th></tr></thead><tbody>
 ${pending.rows.map((x,i)=>`<tr><td><input value="${x.name}" onchange="pending.rows[${i}].name=this.value"></td><td><input type="number" value="${x.qty}" onchange="pending.rows[${i}].qty=+this.value"></td><td><input type="number" value="${x.days}" onchange="pending.rows[${i}].days=+this.value"></td><td><input type="number" value="${x.cost}" onchange="pending.rows[${i}].cost=+this.value"></td><td>${x.conf}%</td></tr>`).join('')}
-</tbody></table></div><p class="row"><button onclick="acceptExtract()">Accept into stock and rescore</button><button class="secondary" onclick="pending=null;$('extractBox').innerHTML='';renderAll()">Discard</button></p>`;renderAll()}
+</tbody></table></div></div><p class="row" style="margin-top:16px"><button onclick="acceptExtract()">Accept into stock and rescore</button><button class="secondary" onclick="pending=null;$('extractBox').innerHTML='';renderAll()">Discard</button></p>`;renderAll()}
 function acceptExtract(){if(!pending)return;pending.rows.forEach(r=>{const ex=stock.find(x=>x.name.toLowerCase()===r.name.toLowerCase());if(ex){ex.qty+=r.qty;ex.days=Math.min(ex.days,r.days)}else stock.unshift(r)});
-lastSource=pending.label+' → accepted by owner';pending=null;$('extractBox').innerHTML='<p class="small gold">Extracted rows accepted. Board, simulator and WhatsApp cards rescored.</p>';renderAll();
+lastSource=pending.label+' → accepted by owner';pending=null;$('extractBox').innerHTML='<p class="v">Extracted rows accepted. Board, simulator and WhatsApp cards rescored.</p>';renderAll();
 document.getElementById('rescue').scrollIntoView({behavior:'smooth'})}
 function addItem(){const n=$('name').value.trim();if(!n)return alert('Enter a product name');stock.unshift({name:n,qty:+$('qty').value||1,days:+$('days').value||30,cost:+$('cost').value||0,sales:3,price:Math.round((+$('cost').value||0)*1.3)});lastSource='manual entry: '+n;renderAll()}
 function copyCard(btn){const text=btn.closest('.wa').querySelector('p').innerText;navigator.clipboard&&navigator.clipboard.writeText(text);btn.textContent='Copied'}
